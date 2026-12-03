@@ -41,3 +41,8 @@ desktop.ini
 .DS_Store
 .idea/
 .vscode/
+
+# --- Node (pptxgenjs pour la presentation) ---
+node_modules/
+package-lock.json
+package.json
