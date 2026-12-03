@@ -377,7 +377,63 @@ const axeStyle = {
     isTextBox: true, valign: "top" });
 }
 
-/* ============================================== 11. difficultes */
+/* ============================================== 11. demonstration */
+{
+  const s = add("CONTENU", "Démonstration en temps réel",
+    "Le visage est localisé, recadré, puis classé — 7 probabilités par image");
+  carte(s, { x: M, y: 1.75, w: 5.9, h: 0.72, fill: "1E2761", objectName: "cmd" });
+  s.addText("python src/realtime.py --checkpoint modele_leger.pt", {
+    x: M + 0.28, y: 1.75, w: 5.4, h: 0.72, fontSize: 12.5, color: "CFE0FF",
+    fontFace: "Courier New", isTextBox: true, valign: "middle", margin: 0 });
+
+  const meca = [
+    ["YuNet", "détection du visage une image sur trois"],
+    ["Lissage", "moyenne glissante sur 7 images, pour stabiliser l'affichage"],
+    ["Touches", "q ou Échap pour quitter, s pour enregistrer une capture"],
+  ];
+  meca.forEach(([t, d], i) => {
+    const y = 2.75 + i * 0.82;
+    s.addShape(pres.ShapeType.ellipse, { x: M, y: y + 0.06, w: 0.34, h: 0.34,
+      fill: { color: THEME.colors.accent2 }, line: { color: THEME.colors.accent2 },
+      objectName: `meca${i}` });
+    s.addText(t, { x: M + 0.52, y, w: 1.5, h: 0.35, fontSize: 13, bold: true,
+      color: C.text2, isTextBox: true, margin: 0 });
+    s.addText(d, { x: M + 2.05, y, w: 3.85, h: 0.6, fontSize: 12.5,
+      color: "40475C", isTextBox: true, margin: 0, valign: "top" });
+  });
+
+  carte(s, { x: 7.1, y: 1.75, w: 5.5, h: 2.7, fill: THEME.colors.lt2, objectName: "attente" });
+  s.addText("Ce que l'on observe à l'écran", { x: 7.38, y: 1.92, w: 4.9, h: 0.35,
+    fontSize: 14, bold: true, color: C.text2, isTextBox: true, margin: 0 });
+  const attentes = [
+    ["Joie, surprise", "reconnues franchement", THEME.colors.accent5],
+    ["Neutre, colère", "correctes mais hésitantes", THEME.colors.accent2],
+    ["Tristesse", "souvent confondue avec neutre", THEME.colors.accent4],
+    ["Peur", "rarement trouvée — limite connue", "B04A3A"],
+  ];
+  attentes.forEach(([e, c, col], i) => {
+    const y = 2.4 + i * 0.49;
+    s.addShape(pres.ShapeType.rect, { x: 7.38, y: y + 0.08, w: 0.1, h: 0.26,
+      fill: { color: col }, line: { color: col }, objectName: `att${i}` });
+    s.addText(e, { x: 7.62, y, w: 1.9, h: 0.38, fontSize: 12.5, bold: true,
+      color: C.text2, isTextBox: true, margin: 0 });
+    s.addText(c, { x: 9.5, y, w: 2.9, h: 0.38, fontSize: 12.5,
+      color: "40475C", isTextBox: true, margin: 0 });
+  });
+
+  carte(s, { x: 7.1, y: 4.7, w: 5.5, h: 1.75, fill: "FBEDE2", objectName: "avert" });
+  s.addText([
+    { text: "Les pourcentages affichés sont sous-estimés", options: { bold: true, color: "8A4B16", breakLine: true } },
+    { text: "Confiance moyenne 50,0 % pour 58,9 % d'exactitude réelle. Une barre à 65 % sur un sourire correspond à 80 % de réussite. Cause : le lissage d'étiquettes. Correction identifiée — température 0,701 — pas encore appliquée au code.", options: { color: "7A5236" } },
+  ], { x: 7.38, y: 4.88, w: 4.95, h: 1.5, fontSize: 12, isTextBox: true, valign: "top" });
+
+  s.addText("La détection de visage change tout : sans elle, le réseau classe la pièce entière au lieu du visage.", {
+    x: M, y: 5.45, w: 5.9, h: 0.85, fontSize: 12.5, italic: true,
+    color: THEME.colors.accent6, isTextBox: true, valign: "top" });
+  s.addNotes("Moment de la demonstration en direct. Annoncer la sous-estimation des pourcentages avant que quelqu'un la remarque.");
+}
+
+/* ============================================== 12. difficultes */
 {
   const s = add("CONTENU", "Difficultés rencontrées et corrections",
     "Chaque problème a été diagnostiqué, corrigé, puis vérifié par la mesure");
@@ -406,7 +462,7 @@ const axeStyle = {
     color: THEME.colors.accent6, isTextBox: true });
 }
 
-/* ============================================== 12. bilan */
+/* ============================================== 13. bilan */
 {
   const s = add("DARK", "Bilan et perspectives");
   s.addText("Ce qui est acquis", { x: M, y: 4.05, w: 3.7, h: 0.35, fontSize: 15, bold: true,
